@@ -40,7 +40,8 @@ section of the site's own README, and update it when that README changes. `descr
 
 Screenshots are 800×600 (4:3, so they stay sharp on retina screens), taken with an 800×600
 viewport on the live site: the home page, the whole fake popup window for sites that have one
-(Bomb, Made), or the first English page when the site is bilingual (Orange Juice 98).
+(Bomb, Made), the first English page when the site is bilingual (Orange Juice 98), or the main content page
+(news), not the intro, when the entry is a Flash intro (LTP4).
 
 Links on the page open in a new tab (`target="_blank"`, `rel="noopener noreferrer"`).
 
@@ -51,8 +52,12 @@ Links on the page open in a new tab (`target="_blank"`, `rel="noopener noreferre
 Console and Bing Webmaster Tools (add the verification meta tag they give to the `<head>`, or
 their verification file at the root) and submit `https://chanoj.github.io/sitemap.xml`.
 
+The archives on `sauthier.family` are covered by a Search Console Domain property (verified); the
+sitemap submitted for them is the one index `https://chandra97.sauthier.family/sitemap-all.xml`
+(see Chandra97).
+
 ## Preview
 
 ```bash
-python3 -m http.server 3412
+python3 -m http.server 3412 --bind 0.0.0.0
 ```
