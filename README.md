@@ -45,6 +45,13 @@ viewport on the live site: the home page, the whole fake popup window for sites 
 
 Links on the page open in a new tab (`target="_blank"`, `rel="noopener noreferrer"`).
 
+## Redirects
+
+`ClamStop/` redirects every page of the former project site (home, `help/`, `privacy/`, in each
+language) to `https://chanoj.github.io/SleepSteward/`, since the repository `ChanOJ/ClamStop`
+became `ChanOJ/SleepSteward` (2026-12-09). The Mac App Store listing of ClamStop Lite links to
+`ClamStop/help/` and `ClamStop/privacy/`: keep these pages.
+
 ## SEO
 
 `index.html` carries a title, description, canonical URL and Open Graph tags; `robots.txt`,
