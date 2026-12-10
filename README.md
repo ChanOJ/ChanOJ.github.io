@@ -52,6 +52,12 @@ language) to `https://sleepsteward.mach73.eu/`, since the repository `ChanOJ/Cla
 became `ChanOJ/SleepSteward` (2026-12-09; own domain since 2026-12-10). The Mac App Store listing of ClamStop Lite links to
 `ClamStop/help/` and `ClamStop/privacy/`: keep these pages.
 
+`SleepSteward/` does the same for the project site of `ChanOJ/SleepSteward`, published by GitHub
+Pages there until it moved to bunny.net (2026-12-10): every page (home, `help/`, `privacy/` and the
+guides, in each language) goes to the same path on `https://sleepsteward.mach73.eu/`. Sleep
+Steward 2.0.0 links to `SleepSteward/`, `SleepSteward/help/` and `SleepSteward/privacy/`: keep
+these pages until 2.0.0 is no longer in use (TODO.md).
+
 ## SEO
 
 `index.html` carries a title, description, canonical URL and Open Graph tags; `robots.txt`,
