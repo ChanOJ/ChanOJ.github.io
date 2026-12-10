@@ -48,8 +48,8 @@ Links on the page open in a new tab (`target="_blank"`, `rel="noopener noreferre
 ## Redirects
 
 `ClamStop/` redirects every page of the former project site (home, `help/`, `privacy/`, in each
-language) to `https://chanoj.github.io/SleepSteward/`, since the repository `ChanOJ/ClamStop`
-became `ChanOJ/SleepSteward` (2026-12-09). The Mac App Store listing of ClamStop Lite links to
+language) to `https://sleepsteward.mach73.eu/`, since the repository `ChanOJ/ClamStop`
+became `ChanOJ/SleepSteward` (2026-12-09; own domain since 2026-12-10). The Mac App Store listing of ClamStop Lite links to
 `ClamStop/help/` and `ClamStop/privacy/`: keep these pages.
 
 ## SEO
