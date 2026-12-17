@@ -1,17 +1,20 @@
 #!/usr/bin/env python3
-"""Render the site list of sites.json into index.html (static HTML, no JavaScript).
+"""Render sites.json into index.html (site cards) and privacy.html (the sites' hostnames),
+as static HTML, no JavaScript.
 
-Usage: python3 scripts/build.py          rewrite index.html
-       python3 scripts/build.py --check  exit 1 if index.html is out of date
+Usage: python3 scripts/build.py          rewrite index.html and privacy.html
+       python3 scripts/build.py --check  exit 1 if either is out of date
 """
 import html
 import json
 import re
 import sys
 from pathlib import Path
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 START, END = "<!-- sites:start -->", "<!-- sites:end -->"
+HOSTS_START, HOSTS_END = "<!-- hosts:start -->", "<!-- hosts:end -->"
 DATE = re.compile(r"\d{4}(-\d{2}(-\d{2})?)?")
 CONTRIBUTION = {"cod": "code", "gfx": "graphics", "hst": "hosting"}
 # Card texts stay capped at 200 characters: longer ones fail the build.
@@ -57,6 +60,20 @@ def card(s):
     return "\n".join(out)
 
 
+def fill(name, start, end, body):
+    """Return (current, rendered) text of ROOT/name with body between start and end."""
+    page = (ROOT / name).read_text(encoding="utf-8")
+    new, n = re.subn(
+        re.escape(start) + r".*?" + re.escape(end),
+        lambda _: f"{start}\n{body}\n    {end}",
+        page,
+        flags=re.S,
+    )
+    if n != 1:
+        sys.exit(f"{name} must contain exactly one {start} ... {end} block")
+    return page, new
+
+
 def render():
     sites = json.loads((ROOT / "sites.json").read_text(encoding="utf-8"))
     for s in sites:
@@ -65,24 +82,24 @@ def render():
     # "date" strings sort chronologically; a less precise date comes before a more precise one
     # of the same period (1999 before 1999-09).
     sites.sort(key=lambda s: (s["date"], s["title"].casefold()))
-    page = (ROOT / "index.html").read_text(encoding="utf-8")
-    body = "\n".join(card(s) for s in sites)
-    new, n = re.subn(
-        re.escape(START) + r".*?" + re.escape(END),
-        lambda _: f"{START}\n{body}\n    {END}",
-        page,
-        flags=re.S,
-    )
-    if n != 1:
-        sys.exit(f"index.html must contain exactly one {START} ... {END} block")
-    return page, new
+    # The privacy page covers every host the cards link to (bunny.net pull zones).
+    hosts = sorted({urlsplit(s["url"]).hostname for s in sites})
+    return {
+        "index.html": fill("index.html", START, END, "\n".join(card(s) for s in sites)),
+        "privacy.html": fill(
+            "privacy.html", HOSTS_START, HOSTS_END,
+            "\n".join(f"    <li>{html.escape(h)}</li>" for h in hosts),
+        ),
+    }
 
 
-page, new = render()
+pages = render()
 if "--check" in sys.argv:
-    if page != new:
-        sys.exit("index.html is out of date: run python3 scripts/build.py")
-    print("index.html is up to date")
+    stale = [name for name, (page, new) in pages.items() if page != new]
+    if stale:
+        sys.exit(f"{', '.join(stale)} out of date: run python3 scripts/build.py")
+    print("index.html and privacy.html are up to date")
 else:
-    (ROOT / "index.html").write_text(new, encoding="utf-8")
-    print("index.html updated")
+    for name, (page, new) in pages.items():
+        (ROOT / name).write_text(new, encoding="utf-8")
+    print("index.html and privacy.html updated")
