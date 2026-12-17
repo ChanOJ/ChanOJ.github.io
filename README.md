@@ -2,6 +2,9 @@
 
 GitHub Pages index of my historical websites, each kept in its own repository and
 served from bunny.net. The page is `index.html`, rendered from [`sites.json`](sites.json).
+`privacy.html` is the privacy notice of every archive (bunny.net logs imported into GoatCounter
+by the private repository `ChanOJ/Site-Analytics`); the archives carry no privacy page of their
+own. `scripts/build.py` also writes its list of hostnames from `sites.json`.
 
 ## Adding a site
 
@@ -9,7 +12,7 @@ Add an entry to `sites.json` (`title`, `date`, `description`, `changes`, `contri
 pull request with a screenshot in `shots/` (800 px wide JPEG), then run
 `python3 scripts/build.py`: it renders the list into `index.html` as static HTML (no JavaScript,
 so search engines and link previews see it), sorted by `date` then `title`, whatever the order in
-`sites.json`. The *Check: index.html* workflow fails if `index.html` is out of date. Merging to
+`sites.json`. The *Check: index.html* workflow fails if `index.html` or `privacy.html` is out of date. Merging to
 `main` publishes it.
 
 A site in a **new repository** also needs a row in the table of
