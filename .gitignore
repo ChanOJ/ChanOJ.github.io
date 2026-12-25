@@ -11,7 +11,8 @@ id_ed25519*
 tmp/
 dist/
 build/
-.claude/settings.local.json
+# Harness files: never committed (setup and preview commands are in the README).
+.claude/
 
 # Claude Code reads AGENTS.md by itself: a CLAUDE.md would hide it.
 CLAUDE.md
